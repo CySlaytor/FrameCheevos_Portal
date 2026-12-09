@@ -1,0 +1,39 @@
+﻿# Visual Studio / VS Code
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Windows / macOS OS metadata
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Temporary, backup, and log files
+*.tmp
+*.bak
+*.swp
+*~
+*.log
+
+# Local docs / preview caches (if used)
+__pycache__/
+*.pyc
+node_modules/
+_site/
+site/
+.jekyll-cache/
+.sass-cache/
+
+# Keep binaries and archives out of Git commits (upload these to GitHub Releases instead)
+*.dll
+*.exe
+*.pdb
+*.lib
+*.exp
+*.zip
+*.7z
