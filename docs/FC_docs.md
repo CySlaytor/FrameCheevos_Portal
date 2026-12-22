@@ -133,11 +133,11 @@ In normal gameplay, the DLL evaluates loaded achievements every 1/60th of a seco
 
 At runtime, the DLL resolves the achievement's pointer chains relative to the executable base (`0x00400000`) and evaluates its `Core`, `Alt 1`, and `Alt 2` groups together. In `Core`, `ResetIf` conditions watch `AreaID` and the player's mount state, clearing accumulated hits whenever the player is unmounted or inside the present-day Abstergo Laboratory (`AreaID == 1`). In `Alt 1`, `MeasuredIf` conditions check that the player is in-game (`AreaID != 0`), mounted, and in an active combat or alert state (`SocialStealthState` `2` or `3`), gating a `Measured` condition that counts each defeat (`OpponentsDefeated > Delta(OpponentsDefeated)`) up to 5 hits. In `Alt 2`, the same gameplay checks are paired with an always-false `Trigger` condition (`0 == 1`), priming `Alt 2` whenever the player is mounted in combat so the Challenge indicator appears on the HUD.
 
-<video src="../resources/Challenge.mp4" title="Hurtful Horseplay: Challenge indicator, Measured counters, and Hardcore unlock" controls></video>
+<video src="resources/Challenge.mp4" title="Hurtful Horseplay: Challenge indicator, Measured counters, and Hardcore unlock" controls></video>
 
 In the recording above, mounting and engaging guards primes the gold **Challenge Active** indicator for **Hurtful Horseplay** in the bottom-left corner while unrelated `Measured` bars (*The Anomaly* and *The Chosen One*) increment above it during combat. Once the fifth defeat is counted while `Core` remains clear, `Alt 1` passes and the runtime latches `isUnlocked` to true. On screen, the Challenge badge sweeps upward into the notification stack to become the unlock toast, `SoundManager` plays the unlock chime, `FrameDumpRecorder` silently retains the preceding 10 seconds of memory and hit history in RAM, and `ApiClient::AwardAchievement` submits the unlock to the server (provided the session is standalone, elevated, and untampered). If the network request fails during a temporary outage, `SubmissionManager` retains the unlock in RAM, alerts the player, and retries every 5 minutes without writing an offline award queue to disk.
 
-<video src="../resources/Leaderboard.mp4" title="Leaderboard live timer pill and submission toast (Time Trial - Abu'l Nuqoud Assassination)" controls></video>
+<video src="resources/Leaderboard.mp4" title="Leaderboard live timer pill and submission toast (Time Trial - Abu'l Nuqoud Assassination)" controls></video>
 
 Leaderboards follow a parallel state machine in `LeaderboardManager::Update()`. Each leaderboard evaluates four clauses: `Start`, `Cancel`, `Submit`, and `Value`. Once `Start` evaluates false at least once (`Waiting` to `Active`), meeting `Start` without `Cancel` transitions the leaderboard to `Started`, fires an `"Attempt Started"` toast, and displays a live tabular-numeric value pill on the HUD. While `Started`, `Evaluator::EvaluateValueClauses()` recalculates the score or time every 60 Hz tick and updates the pill. If `Cancel` becomes true, the attempt cancels and the pill retracts; if `Submit` becomes true (including single-frame instant-submit leaderboards), the final value is latched and sent via `ApiClient::SubmitLeaderboardEntry`, displaying the resulting rank and personal best, shown here submitting **Time Trial - Abu'l Nuqoud Assassination** (`3:42:50`, `Rank #1 of 1`).
 
@@ -155,23 +155,23 @@ Notifications are managed by `NotificationManager` in a stacked deck (capped at 
 
 FrameCheevos distinguishes Hardcore and Softcore visually across the interface. Seeing a gold or silver border tells the player immediately which mode context produced the event without adding extra clutter.
 
-![Hardcore unlock toast for Meteor Smashed displaying a gold outline and gold title text](../resources/Hardcore.png)
+![Hardcore unlock toast for Meteor Smashed displaying a gold outline and gold title text](resources/Hardcore.png)
 
 **Hardcore** achievement unlock toasts, active Challenge indicators, and Hardcore overlay cards use a warm **gold** outline and amber-tinted card styling. Here, unlocking *Meteor Smashed* in Hardcore mode renders with a crisp gold border and gold title text.
 
-![Softcore unlock toast for Meteor Smashed displaying a silver outline and silver title text](../resources/Softcore.png)
+![Softcore unlock toast for Meteor Smashed displaying a silver outline and silver title text](resources/Softcore.png)
 
 **Softcore (Casual)** achievement unlock toasts and Challenge indicators use a cool **silver-slate** outline and silver accents, shown here on the same *Meteor Smashed* achievement in Softcore mode. Meanwhile, **Leaderboards** and **Measured** progress indicators keep their own **blue** visual identity instead of inheriting gold or silver, preventing players from confusing live telemetry or incremental counters with achievement mode indicators.
 
 ### The Mastery Notification
 
-<video src="../resources/Mastery.mp4" title="Top-center Game Mastered! banner animation with glow, shimmer, and icon plaque" controls></video>
+<video src="resources/Mastery.mp4" title="Top-center Game Mastered! banner animation with glow, shimmer, and icon plaque" controls></video>
 
 When `SessionManager` or `Evaluator` detects 100% Core completion, `NotificationManager` displays a dedicated top-center Mastery banner (`DrawMasteryBanner`) separate from standard corner toasts. A `140x108` framed plaque holding the `96x96` game icon drops from the top center of the screen, expands a banner reading `"Game Mastered!"` / `"You've Mastered <Game Title>"` in gold for Hardcore Mastery (or `"Game Beaten!"` / `"You've Beaten <Game Title>"` in silver for Softcore completion), and plays `mastery.wav`. Subtle outer glow pulses, diagonal shimmer sweeps across the plaque, and corner sparkle glints highlight the milestone before the banner folds back into the icon plaque and retracts upward.
 
 ### Challenge and Measured Indicators
 
-<video src="../resources/Measured.mp4" title="Blue Measured progress bar updating in the bottom-left corner after synchronizing a View Point" controls></video>
+<video src="resources/Measured.mp4" title="Blue Measured progress bar updating in the bottom-left corner after synchronizing a View Point" controls></video>
 
 When an achievement with a `Trigger` condition becomes primed, `AchievementOverlay` brings its badge into the bottom Challenge Deck, briefly expanding a `"Challenge Active"` banner in gold or silver before compacting down to the `64x64` badge. Multiple primed challenges overlap in a compact deck and part aside if a deeper badge unlocks and shuffles under the deck to Slot 0, where it sweeps continuously upward (`SweepUp`) to become the unlock toast (as seen in the `Challenge.mp4` recording in [Section 1.5](#15-how-achievements-and-leaderboards-work-in-practice)); if a challenge fails, it moves to the tail of the deck, briefly shows `"Challenge Failed"` in red, and drops away. Above the Challenge Deck, up to three `Measured` or `Measured%` achievements appear whenever their tracked progress updates, holding for four seconds with a blue border, a `Current / Target` or `Percentage%` readout, and a smoothly interpolated progress bar, demonstrated above with *Look Before Y...* advancing to `35 / 81`.
 
@@ -179,15 +179,15 @@ When an achievement with a `Trigger` condition becomes primed, `AchievementOverl
 
 Opening the fullscreen dashboard (`OverlayListManager`, default `Alt + A`) organizes achievements into four sections (**Active Challenges**, **Locked Achievements**, **Recently Unlocked**, and **Unlocked Achievements**) with mouse, keyboard, and full controller navigation including variable-speed left-stick scrolling, `LB`/`RB` switching to Leaderboards, and an animated Xbox 360 button guidance strip along the bottom.
 
-![Achievement overlay showing the dual-color Hardcore/Softcore progress bar, a Softcore Recently Unlocked achievement, and Locked Achievements](../resources/Dual-color.png)
+![Achievement overlay showing the dual-color Hardcore/Softcore progress bar, a Softcore Recently Unlocked achievement, and Locked Achievements](resources/Dual-color.png)
 
 The top summary card displays the game icon, total unlocked count and points, and a **dual-color segmented progress bar** splitting Hardcore unlocks (amber-to-gold gradient) from Softcore-only unlocks (silver). Here, `13 Hardcore, 1 Softcore` (`23% Complete`) is reflected in the bar directly above the silver-bordered Softcore **Recently Unlocked** entry (*Meteor Smashed*) and the **Locked Achievements** list below it.
 
-![Achievement overlay displaying gold Hardcore Recently Unlocked achievements above Locked Achievements](../resources/Recent&Locked.png)
+![Achievement overlay displaying gold Hardcore Recently Unlocked achievements above Locked Achievements](resources/Recent&Locked.png)
 
 **Recently Unlocked** highlights achievements earned during the current play session (`unlockedThisSession == true`), shown here with *Will You Teach Me How to Fly?* and *Fourty Hour Work Week*, so a player opening the overlay right after a busy gameplay sequence immediately sees what they just earned above the remaining **Locked Achievements**.
 
-![Achievement overlay displaying previously Unlocked Achievements in Hardcore gold](../resources/Unlocked.png)
+![Achievement overlay displaying previously Unlocked Achievements in Hardcore gold](resources/Unlocked.png)
 
 **Unlocked Achievements** collects achievements already completed prior to the current session, styled in Hardcore gold (or Softcore silver where applicable) alongside their point values, category tags, and unlock rates.
 
@@ -209,7 +209,7 @@ Pressing `Alt + P` (or the un-overrideable emergency failsafe `Ctrl + Shift + Al
 
 When logged out, the Profile tab accepts a username and password along with a Remember Me checkbox; when Remember Me is unchecked, `UserPreferences` omits credentials from `RAPrefs.dat` on disk. Once logged in, the Profile tab shows the active player name, current mode, active game title, an Active Set dropdown for switching between Base Sets and Subsets (guarded by a confirmation dialog), connection retry controls if the server is unreachable, an Administrator elevation warning if launched unelevated, and a Sign Out button. If the Developer Toolkit is attached, the Profile window switches to a dedicated read-only banner noting that account and asset management are handled inside the Toolkit.
 
-![Profile & Settings overlay showing the Settings tab with Gameplay Modes, Controller Selection & Telemetry, Overlay & HUD Layout, Hotkeys & Gamepad Chords, and Audio & Notifications](../resources/Profile.png)
+![Profile & Settings overlay showing the Settings tab with Gameplay Modes, Controller Selection & Telemetry, Overlay & HUD Layout, Hotkeys & Gamepad Chords, and Audio & Notifications](resources/Profile.png)
 
 All user-facing options live in the **Settings** tab (shown above running against the Stage environment) and are saved to `Integration Data\RAPrefs.dat` (XOR-obfuscated with an Adler-32 checksum). Scrolling below Audio & Notifications reveals the Discord Rich Presence toggle and live pipe status. The sections below describe each group of settings, followed by a summary table showing when each change takes effect.
 
@@ -266,7 +266,7 @@ When a developer configures a spatial layout in the Toolkit and publishes it, `C
 
 During gameplay, `CollectiblesManager` reads the player's `X`, `Y`, `Z`, `Yaw`, and optional `AreaID` from memory variables defined in Code Notes, rotates uncollected markers relative to the player's facing angle, and renders them on a 2D radar with distance labels and upward or downward triangles for elevation differences.
 
-![Spatial Minimap overlay displaying nearby Saracen Flags, a Templar Target, distance labels, elevation triangles, and category totals](../resources/Minimap.png)
+![Spatial Minimap overlay displaying nearby Saracen Flags, a Templar Target, distance labels, elevation triangles, and category totals](resources/Minimap.png)
 
 The Minimap is strictly a navigation convenience and plays no role in achievement evaluation. Walking near a marker never marks an item as collected and never triggers an achievement. Notice in the screenshot above that the player is standing `1m` from a Saracen Flag while the counter still reads `0 / 100`. Instead, each collectible category watches a game memory counter (`memoryVar` or `counterOffset`). Only when the game's own counter increments in RAM does `CollectiblesManager` mark the closest uncollected marker within `collectRadius` as collected and save that visual fade state locally to `Integration Data\CollectiblesState.dat`.
 
