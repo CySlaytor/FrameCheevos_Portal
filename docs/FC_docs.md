@@ -299,7 +299,9 @@ Modeled closely after RAIntegration (with workflow refinements inspired by tools
 - **Spatial Collectibles (`Alt + 3`):** Offers a 2D/3D authoring environment (`CollectiblesEditor` and `SpatialViewport3D`) for binding coordinate variables, calibrating yaw offsets, placing markers, testing positions via developer-only teleport bookmarks, and publishing `Collectibles.ini` to Code Note `0x00000001`.
 - **Frame Dump Viewer (`Alt + 4`):** Loads obfuscated `.dat` diagnostics for offline timeline inspection.
 
-Each editing pane maintains its own `ScopedUndoStack` history so undo/redo actions in one workspace never interfere with edits in another.
+![FrameCheevos Developer Toolkit showing the Asset Editor for Assassin's Creed (Base Set 37651), with the Asset Manager sidebar, Condition Matrix with live debug highlights, and Code Notes Inspector](resources/DevToolkit.png)
+
+Shown above in the **Asset Editor** workspace (`Alt + 1`), the Asset Manager sidebar on the left lists loaded set assets, the center Condition Matrix displays trigger logic with live green debug highlights and collapsed `AndNext` chains, and the Code Notes Inspector on the right provides live memory values, freeze/breakpoint toggles, and structure browsing. Each editing pane maintains its own `ScopedUndoStack` history so undo/redo actions in one workspace never interfere with edits in another.
 
 ---
 

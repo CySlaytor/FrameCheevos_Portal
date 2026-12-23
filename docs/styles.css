@@ -59,18 +59,12 @@ body {
 }
 
 .brand-badge {
-    width: 34px;
-    height: 34px;
-    border-radius: 7px;
-    background: linear-gradient(135deg, #241c09 0%, #141824 100%);
-    border: 1.5px solid var(--gold);
-    display: grid;
-    place-items: center;
-    font-family: 'Chakra Petch', sans-serif;
-    font-weight: 700;
-    font-size: 15px;
-    color: var(--gold-bright);
-    letter-spacing: 0.5px;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: block;
+    object-fit: contain;
+    flex-shrink: 0;
 }
 
 .brand-text {
